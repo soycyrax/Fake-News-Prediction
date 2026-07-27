@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<head>
+	<title>Login</title>
+	<link href="static/bootstrap.min.css" rel="stylesheet">
+	<link rel="stylesheet" type="text/css" href="static/main.css">
+</head>
+<body>
+	<div class="login">
+		<h1>Please login</h1>
+		{% with messages = get_flashed_messages() %}
+		{% if messages %}
+		<div class="notification is-danger">
+			{{ messages[0] }} Go to <a href="{{ url_for('auth.signup') }}">signup page</a>
+		</div>
+		{% endif %}
+		{% endwith %}
+		<br>
+		<form action="/login" method="POST">
+			<div class="form-group">
+				<input type="text" placeholder="Username" name="username" value="{{ request.form.username }}">
+				<input type="password" placeholder="Password" name="password" value="{{ request.form.password }}">
+			</div>
+			<input class="btn btn-default" type="submit" value="Login">
+		</form>
+		{% if error %}
+		<p class="error"><strong>Error:</strong> {{ error }}
+			{% endif %}
+		</div>
+	</body>

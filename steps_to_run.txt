@@ -1,0 +1,15 @@
+Open cmd outside project directory & enter below commands:
+	
+	venv\Scripts\activate (only if using python virtual environment-venv)
+
+	set FLASK_APP=<app folder name>
+
+	python -m flask run
+
+Open browser:
+
+	http://127.0.0.1:5000/login
+
+	login or signup
+
+	Enter a news headline to predict whether its fake/real

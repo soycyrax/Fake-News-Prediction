@@ -1,0 +1,15 @@
+.signup, .login, .homediv, .theapp, .resultclass {
+	margin: 100px;
+	text-align:center;
+}
+.header {
+	margin-right: 10px;
+	float: right;
+}
+body {
+	background-color: #344752;
+	color:#FFFFFF;
+}
+.btn{
+	background-color: #ffa92a;
+}

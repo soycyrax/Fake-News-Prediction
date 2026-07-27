@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<head>
+	<title>Home</title>
+    <link href="static/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="static/main.css">
+    <script type="text/javascript">
+    	function to_signup() {
+    		location.href = "{{ url_for('auth.signup') }}";
+    	}
+    	function to_login() {
+    		location.href = "{{ url_for('auth.login') }}";
+    	}
+    </script>
+</head>
+<body>
+	<div class="homediv">
+	<h1>Fake News Prediction</h1>
+	<br>
+		<form>
+            <div class="form-group">
+    	        <input class="btn btn-default" type="button" value="Login" onclick="to_login()">
+    	        <input class="btn btn-default" type="button" value="Sign Up" onclick="to_signup()">
+            </div>
+	    </form>
+    </div>
+</body>

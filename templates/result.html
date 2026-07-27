@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<head>
+	<title>Prediction</title>
+    <link href="static/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="static/main.css">
+    <script type="text/javascript">
+    	function to_logout() {
+    		location.href = "{{ url_for('auth.logout') }}";
+    	}
+    	function check_again(){
+    		location.href = "{{ url_for('main.welcome') }}";
+    	}
+    </script>
+</head>
+<body>
+	<div class="header">
+			<input id="logoutbtn" class="btn btn-default" type="button" value="Log out" onclick="to_logout()">
+	</div>
+	<div class="resultclass">
+		<h1>Prediction Results</h1>
+	<br>
+		<h2>Statement: {{ statement }} </h2>
+		<h3>Prediction: {{ final }} </h3>
+		<h3>Probability: {{ probability }} </h3>
+	<div class="form-group">
+		<input class="btn btn-default" type="submit" value="New check" onclick="check_again()">
+	</div>
+	</div>
+</body>

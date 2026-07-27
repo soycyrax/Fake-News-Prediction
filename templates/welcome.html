@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<head>
+	<title>Fake News Prediction</title>
+    <link href="static/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="static/main.css">
+    <script type="text/javascript">
+    	function to_logout() {
+    		location.href = "{{ url_for('auth.logout') }}";
+    	}
+    </script>
+</head>
+<body>
+	<div class="header">
+			<input id="logoutbtn" class="btn btn-default" type="button" value="Log out" onclick="to_logout()">
+	</div>
+	<div class="theapp">
+			<h1>Enter news headline</h1>
+	<br>
+	{% with messages = get_flashed_messages() %}
+		{% if messages %}
+		<div class="notification is-danger">
+			{{ messages[0] }}
+		</div>
+		{% endif %}
+		{% endwith %}
+		<br>
+		<form action="{{ url_for('main.result') }}" method="post">
+			<div class="form-group">
+		        <input type="text" placeholder="headline" name="statement" value="{{ request.form.statement }}">
+		    </div>
+		        <input class="btn btn-default" type="submit" value="Check">
+	    </form>
+    </div>
+</body>
