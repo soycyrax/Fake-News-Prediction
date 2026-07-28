@@ -46,32 +46,50 @@ cd fake_news_pred
 
 ### 2. Create and activate a virtual environment
 
+Use one of the options below depending on the Python version installed on your system.
+
+#### Option A: Python 3.11
+
 ```bash
-python -m venv venv
+py -3.11 -m venv venv
 venv\Scripts\activate
 ```
 
-On macOS or Linux:
+Install dependencies:
 
 ```bash
-python -m venv venv
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+#### Option B: Python 3.14
+
+Python 3.14 needs newer compiled wheels for packages such as scikit-learn, numpy, and scipy. Use these commands instead of installing the pinned scikit-learn version from `requirements.txt`:
+
+```bash
+py -3.14 -m venv venv
+venv\Scripts\activate
+python -m pip install --upgrade pip
+python -m pip install requests gunicorn flask flask_sqlalchemy flask_login
+python -m pip install "scikit-learn>=1.9"
+```
+
+On macOS or Linux, replace `venv\Scripts\activate` with:
+
+```bash
 source venv/bin/activate
 ```
 
-### 3. Install dependencies
+### 3. Run the app
 
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Run the app
-
-From the directory that contains the `fake_news_pred` package, set the Flask app and start the server:
+From the project directory, set the Flask app and start the server:
 
 ```bash
 set FLASK_APP=fake_news_pred
 python -m flask run
 ```
+
+Use `fake_news_pred` for the current GitHub version of this project. If you are running an older local copy where the app package folder is named `Fake_News_Prediction`, set `FLASK_APP=Fake_News_Prediction` instead.
 
 On macOS or Linux:
 
