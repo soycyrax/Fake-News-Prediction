@@ -1,8 +1,10 @@
-Open cmd outside project directory & enter below commands:
+Open cmd and enter below commands:
 	
+	cd F:\Fake-News-Prediction
+
 	venv\Scripts\activate (only if using python virtual environment-venv)
 
-	set FLASK_APP=<app folder name>
+	set FLASK_APP=fake_news_pred
 
 	python -m flask run
 
